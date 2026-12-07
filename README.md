@@ -2,7 +2,26 @@
 
 An educational credit-risk classification experiment using entirely synthetic data. This independent portfolio demo was prepared with AI assistance to explore model comparison, class imbalance and decision-threshold selection. It is not the original university assessment or competition submission.
 
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square) ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?style=flat-square) ![Data](https://img.shields.io/badge/Data-Synthetic-475569?style=flat-square)
+
+## At a glance
+
+![Threshold comparison on held-out synthetic observations](docs/threshold-comparison.svg)
+
+The chart visualises the committed [metrics](results/metrics.json), not a fresh training run. Threshold selection improves recall while reducing precision; it does not improve probability ranking.
+
 ## Workflow
+
+```mermaid
+flowchart LR
+    A["Synthetic data"] --> B["Stratified split"]
+    B --> C["Train classifiers"]
+    C --> D["Validation: select model and threshold"]
+    B --> E["Untouched test set"]
+    D --> F["Final evaluation"]
+    E --> F
+```
+
 
 1. Generate 12,000 fictional observations with a reproducible random seed.
 2. Stratify into training (60%), validation (20%) and held-out test (20%) sets.
@@ -24,6 +43,16 @@ Default seed: 42. The selected model was logistic regression. The synthetic defa
 | F1 | 0.4417 | 0.1447 |
 
 A lower threshold improves recall at the expense of precision in this simulation; changing a classification threshold does not alter probability-based ROC-AUC.
+
+## Repository guide
+
+| File | Purpose |
+| --- | --- |
+| `train.py` | Data generation, training, selection and evaluation |
+| `results/metrics.json` | Recorded experiment results |
+| `docs/threshold-comparison.svg` | Visual summary of recorded results |
+| `tests/test_train.py` | Reproducibility and metric tests |
+| `requirements.txt` | Dependency versions |
 
 ## Run locally
 
